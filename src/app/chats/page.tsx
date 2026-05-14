@@ -11,8 +11,8 @@ type Conversation = {
   seller_id: string;
   created_at: string;
   listings: {
-    title: string;
-  };
+  title: string;
+  }[];
 };
 
 export default function ChatsInboxPage() {
@@ -121,7 +121,7 @@ export default function ChatsInboxPage() {
                   {/* Top row */}
                   <div className="flex items-start justify-between gap-4 mb-2">
                     <h3 className="text-sm font-semibold group-hover:text-[var(--color-primary)] transition">
-                      {conv.listings?.title ?? 'Listing'}
+                      {conv.listings?.[0]?.title ?? 'Listing'}
                     </h3>
 
                     <span className="text-xs text-[var(--color-text-muted)]">
