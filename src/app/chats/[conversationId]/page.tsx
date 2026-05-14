@@ -23,7 +23,9 @@ type Conversation = {
     | 'payment_pending'
     | 'sold';
   payment_method: 'cash' | 'online' | null;
-  listings: { title: string };
+  listings: {
+    title: string;
+  }[];
 };
 
 type Offer = {
@@ -402,7 +404,7 @@ export default function ConversationPage() {
 
           <div className="mt-2 flex items-center justify-between">
             <h1 className="text-lg font-semibold">
-              {conversation.listings.title}
+              {conversation.listings?.[0]?.title}
             </h1>
 
             <span
